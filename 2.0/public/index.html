@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca — Empréstimos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>📚 Biblioteca</h1>
+    <nav>
+      <button class="aba-btn ativo" data-aba="livros">Livros</button>
+      <button class="aba-btn" data-aba="leitores">Leitores</button>
+      <button class="aba-btn" data-aba="emprestimos">Empréstimos</button>
+    </nav>
+  </header>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+
+  <main>
+    <!-- LIVROS -->
+    <section id="aba-livros" class="aba">
+      <h2>Livros</h2>
+      <form id="form-livro" class="card form" autocomplete="off">
+        <input type="hidden" id="livro-id">
+        <label>Título <input id="livro-titulo" required maxlength="200"></label>
+        <label>Autor <input id="livro-autor" required maxlength="200"></label>
+        <label>Ano <input id="livro-ano" type="number" min="1" max="2100" required></label>
+        <div class="acoes">
+          <button type="submit" class="primario" id="livro-salvar">Cadastrar</button>
+          <button type="button" id="livro-cancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+      <div class="tabela-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Título</th><th>Autor</th><th>Ano</th><th>Situação</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-livros"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LEITORES -->
+    <section id="aba-leitores" class="aba" hidden>
+      <h2>Leitores</h2>
+      <form id="form-leitor" class="card form" autocomplete="off">
+        <input type="hidden" id="leitor-id">
+        <label>Nome <input id="leitor-nome" required maxlength="200"></label>
+        <label>E-mail <input id="leitor-email" type="email" required maxlength="254"></label>
+        <div class="acoes">
+          <button type="submit" class="primario" id="leitor-salvar">Cadastrar</button>
+          <button type="button" id="leitor-cancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+      <div class="tabela-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-leitores"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- EMPRÉSTIMOS -->
+    <section id="aba-emprestimos" class="aba" hidden>
+      <h2>Empréstimos</h2>
+      <form id="form-emprestimo" class="card form" autocomplete="off">
+        <input type="hidden" id="emp-id">
+        <label>Livro <select id="emp-livro" required></select></label>
+        <label>Leitor <select id="emp-leitor" required></select></label>
+        <label>Data de retirada <input id="emp-data" type="date" required></label>
+        <label>Devolução prevista <input id="emp-prevista" type="date" required></label>
+        <div class="acoes">
+          <button type="submit" class="primario" id="emp-salvar">Registrar empréstimo</button>
+          <button type="button" id="emp-cancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+      <div class="tabela-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Livro</th><th>Leitor</th><th>Retirada</th><th>Prevista</th><th>Devolvido em</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-emprestimos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
